@@ -4,7 +4,7 @@
 
 **Curso:** Seminario de Grado II - Especialización en Ciencia de Datos
 
-**Universidad Santo Tomás**
+**Universidad Santo Tomás - Seccional Tunja** 
 
 ---
 

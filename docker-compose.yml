@@ -1,0 +1,73 @@
+services:
+
+  # =========================================================
+  # SERVIDOR MLFLOW
+  # =========================================================
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: iris-mlflow
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      # Base de datos de MLflow
+      - ./mlflow.db:/app/mlflow.db
+
+      # Artefactos generados por MLflow
+      - ./mlartifacts:/app/mlartifacts
+
+    working_dir: /app
+
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:///mlflow.db
+      - --artifacts-destination
+      - /app/mlartifacts
+      - --allowed-hosts
+      - "mlflow:*,localhost:*,127.0.0.1:*"
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+
+  # =========================================================
+  # API FASTAPI
+  # =========================================================
+  api:
+    build: .
+    container_name: iris-api
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      # Dentro de Docker, FastAPI encuentra a MLflow
+      # mediante el nombre del servicio: mlflow
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+
+      # Se obtiene del archivo .env
+      MLFLOW_RUN_ID: ${MLFLOW_RUN_ID}
+
+      # Nombre usado en mlflow.sklearn.log_model()
+      MLFLOW_MODEL_ARTIFACT: iris_model
+
+    depends_on:
+      mlflow:
+        condition: service_healthy

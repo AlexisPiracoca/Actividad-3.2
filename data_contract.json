@@ -1,0 +1,69 @@
+{
+  "contract_name": "Iris Model Data Contract",
+  "contract_version": "1.0.0",
+  "author": "Jhon Alexis Piracoca Arcos",
+  "description": "Contrato oficial para validar los datos de entrada del modelo de clasificación Iris. Define tipos esperados, rangos permitidos, valores nulos y dominio de la variable objetivo.",
+  "model_name": "iris_random_forest_classifier",
+  "target_variable": {
+    "name": "species",
+    "type": "integer",
+    "allowed_values": [0, 1, 2],
+    "labels": {
+      "0": "setosa",
+      "1": "versicolor",
+      "2": "virginica"
+    }
+  },
+  "input_features": {
+    "sepal_length": {
+      "description": "Longitud del sépalo en centímetros.",
+      "type": "float",
+      "required": true,
+      "nullable": false,
+      "minimum": 4.0,
+      "maximum": 8.0
+    },
+    "sepal_width": {
+      "description": "Ancho del sépalo en centímetros.",
+      "type": "float",
+      "required": true,
+      "nullable": false,
+      "minimum": 2.0,
+      "maximum": 4.5
+    },
+    "petal_length": {
+      "description": "Longitud del pétalo en centímetros.",
+      "type": "float",
+      "required": true,
+      "nullable": false,
+      "minimum": 1.0,
+      "maximum": 7.0
+    },
+    "petal_width": {
+      "description": "Ancho del pétalo en centímetros.",
+      "type": "float",
+      "required": true,
+      "nullable": false,
+      "minimum": 0.1,
+      "maximum": 2.5
+    }
+  },
+  "valid_input_example": {
+    "sepal_length": 5.1,
+    "sepal_width": 3.5,
+    "petal_length": 1.4,
+    "petal_width": 0.2
+  },
+  "invalid_input_example": {
+    "sepal_length": "cinco",
+    "sepal_width": null,
+    "petal_length": 20.0,
+    "petal_width": -1.0
+  },
+  "invalid_input_reasons": [
+    "sepal_length es un texto, no un número.",
+    "sepal_width es nulo y la columna no admite nulos.",
+    "petal_length supera el máximo permitido de 7.0 cm.",
+    "petal_width es negativo, por debajo del mínimo de 0.1 cm."
+  ]
+}
